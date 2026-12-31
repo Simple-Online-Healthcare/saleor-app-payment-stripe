@@ -3,22 +3,16 @@ import { useAppBridge } from "@saleor/app-sdk/app-bridge";
 import { Box, Button, Text } from "@saleor/macaw-ui/next";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/router";
-import { zodResolver } from "@/lib/zod-resolver";
 import { FormInput } from "@/modules/ui/atoms/macaw-ui/FormInput";
 
-const schema = z.object({
-  saleorUrl: z
-    .string()
-    .min(1, { message: "Saleor URL is required" })
-    .pipe(
-      z.url({
-        message:
-          "Enter a full dashboard URL (including https://), e.g. https://your-store.saleor.cloud",
-      }),
-    ),
-});
+const schema = z
+  .object({
+    saleorUrl: z.string().url(),
+  })
+  .required();
 type FormValues = z.infer<typeof schema>;
 
 const AddToSaleorForm = () => {
