@@ -11,18 +11,12 @@ export const paymentAppConfigEntryInternalSchema = z.object({
 });
 
 export const paymentAppConfigEntryEncryptedSchema = z.object({
-  secretKey: z
-    .string({ required_error: "Secret Key is required" })
-    .min(1, { message: "Secret Key is required" }),
+  secretKey: z.string().min(1, { message: "Secret Key is required" }),
 });
 
 export const paymentAppConfigEntryPublicSchema = z.object({
-  publishableKey: z
-    .string({ required_error: "Publishable Key is required" })
-    .min(1, { message: "Publishable Key is required" }),
-  configurationName: z
-    .string({ required_error: "Configuration name is required" })
-    .min(1, { message: "Configuration name is required" }),
+  publishableKey: z.string().min(1, { message: "Publishable Key is required" }),
+  configurationName: z.string().min(1, { message: "Configuration name is required" }),
 });
 
 export const paymentAppConfigEntrySchema = DANGEROUS_paymentAppConfigHiddenSchema.merge(
@@ -63,17 +57,13 @@ export const paymentAppFormConfigEntrySchema = z
       "This isn't a Stripe publishable key, it must start with pk_",
     ),
   })
-  .strict()
-  .default({
-    secretKey: "",
-    publishableKey: "",
-    configurationName: "",
-  });
+  .strict();
 
 /** Schema used in front-end forms
  * Replaces obfuscated values with null */
 export const paymentAppEncryptedFormSchema = paymentAppConfigEntryEncryptedSchema.transform(
-  (values) => deobfuscateValues(values),
+  (values: PaymentAppEncryptedConfig): PaymentAppEncryptedConfig =>
+    deobfuscateValues(values) as PaymentAppEncryptedConfig,
 );
 
 // Schema used for front-end forms
@@ -94,6 +84,7 @@ export type PaymentAppUserVisibleConfigEntry = z.infer<
   typeof paymentAppUserVisibleConfigEntrySchema
 >;
 export type PaymentAppFormConfigEntry = z.infer<typeof paymentAppFormConfigEntrySchema>;
+export type PaymentAppCombinedFormInput = z.input<typeof paymentAppCombinedFormSchema>;
 export type PaymentAppConfigEntryUpdate = Partial<PaymentAppConfigEntry> & {
   configurationId: PaymentAppConfigEntry["configurationId"];
 };

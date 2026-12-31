@@ -1,5 +1,3 @@
-import { isNotNullish, toStringOrEmpty } from "../../lib/utils";
-
 export const OBFUSCATION_DOTS = "••••";
 
 export const obfuscateValue = (value: string) => {
@@ -13,12 +11,14 @@ export const obfuscateValue = (value: string) => {
   return `${OBFUSCATION_DOTS}${visibleValue}`;
 };
 
+const toSafeString = (value: unknown): string => (typeof value === "string" ? value : "");
+
 export const deobfuscateValues = (values: Record<string, unknown>) => {
-  const entries = Object.entries(values).map(
-    ([key, value]) =>
-      [key, toStringOrEmpty(value).includes(OBFUSCATION_DOTS) ? null : value] as [string, unknown],
-  );
-  return Object.fromEntries(entries);
+  const entries = Object.entries(values).map(([key, value]: [string, unknown]) => [
+    key,
+    toSafeString(value).includes(OBFUSCATION_DOTS) ? null : value,
+  ]);
+  return Object.fromEntries(entries) as Record<string, unknown>;
 };
 
 export const filterConfigValues = <T extends Record<string, unknown>>(values: T) => {
@@ -31,7 +31,7 @@ export const filterConfigValues = <T extends Record<string, unknown>>(values: T)
 export const obfuscateConfig = <T extends {}>(config: T): T => {
   const entries = Object.entries(config).map(([key, value]) => [
     key,
-    isNotNullish(value) ? obfuscateValue(toStringOrEmpty(value)) : value,
+    value !== null && value !== undefined ? obfuscateValue(toSafeString(value)) : value,
   ]);
 
   return Object.fromEntries(entries) as T;
