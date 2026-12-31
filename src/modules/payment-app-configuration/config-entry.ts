@@ -57,18 +57,13 @@ export const paymentAppFormConfigEntrySchema = z
       "This isn't a Stripe publishable key, it must start with pk_",
     ),
   })
-  .strict()
-  .default({
-    secretKey: "",
-    publishableKey: "",
-    configurationName: "",
-  });
+  .strict();
 
 /** Schema used in front-end forms
  * Replaces obfuscated values with null */
 export const paymentAppEncryptedFormSchema = paymentAppConfigEntryEncryptedSchema.transform(
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return -- zod v4 transform typing
-  (values: PaymentAppEncryptedConfig) => deobfuscateValues(values),
+  (values: PaymentAppEncryptedConfig): PaymentAppEncryptedConfig =>
+    deobfuscateValues(values) as PaymentAppEncryptedConfig,
 );
 
 // Schema used for front-end forms
@@ -89,6 +84,7 @@ export type PaymentAppUserVisibleConfigEntry = z.infer<
   typeof paymentAppUserVisibleConfigEntrySchema
 >;
 export type PaymentAppFormConfigEntry = z.infer<typeof paymentAppFormConfigEntrySchema>;
+export type PaymentAppCombinedFormInput = z.input<typeof paymentAppCombinedFormSchema>;
 export type PaymentAppConfigEntryUpdate = Partial<PaymentAppConfigEntry> & {
   configurationId: PaymentAppConfigEntry["configurationId"];
 };
