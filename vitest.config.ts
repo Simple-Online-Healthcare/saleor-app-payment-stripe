@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     globals: true,
     passWithNoTests: true,
-    environment: "jsdom",
+    environment: "happy-dom",
     setupFiles: "./src/setup-tests.ts",
     css: false,
     outputFile: {
@@ -25,6 +25,5 @@ export default defineConfig({
     unstubGlobals: true,
     unstubEnvs: true,
     include: ["**/?(*.)test.?(c|m)[jt]s?(x)"],
-    useAtomics: true,
   },
 });
