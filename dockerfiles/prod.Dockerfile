@@ -1,5 +1,5 @@
 # Use an official Node.js image with Alpine Linux as the base image
-FROM node:22.9.0-alpine as base
+FROM node:22.24.0-alpine3.24 as base
 # Install pnpm globally within the container
 # Install pnpm
 RUN apk add --update bash
