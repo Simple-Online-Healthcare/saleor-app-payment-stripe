@@ -1,5 +1,4 @@
 import { Text } from "@saleor/macaw-ui/next";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useAppBridge } from "@saleor/app-sdk/app-bridge";
 import { useForm, FormProvider } from "react-hook-form";
 import { AppLayoutRow } from "../../templates/AppLayout";
@@ -13,6 +12,7 @@ import {
   type PaymentAppFormConfigEntry,
   paymentAppFormConfigEntrySchema,
 } from "@/modules/payment-app-configuration/config-entry";
+import { zodResolver } from "@/lib/zod-resolver";
 
 export const StripeConfigurationForm = ({
   configurationId,

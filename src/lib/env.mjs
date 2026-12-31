@@ -35,7 +35,7 @@ export const env = createEnv({
    * 💡 You'll get type errors if these are not prefixed with NEXT_PUBLIC_.
    */
   client: {
-    NEXT_PUBLIC_SENTRY_DSN: z.optional(z.string().min(1)),
+    NEXT_PUBLIC_SENTRY_DSN: z.string().min(1).optional(),
   },
 
   /*
