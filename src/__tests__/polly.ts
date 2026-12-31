@@ -91,6 +91,23 @@ const requestIsJson = (recording: PollyRecording) => {
   );
 };
 
+/** Node 22+ may serialize URL query params in a different order than older runtimes. */
+const normalizeRequestUrl = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    const sortedParams = [...parsed.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+
+    parsed.search = "";
+    for (const [key, value] of sortedParams) {
+      parsed.searchParams.append(key, value);
+    }
+
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+};
+
 export const setupRecording = (config?: PollyConfig) => {
   Polly.on("create", (polly) => {
     /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -183,16 +200,7 @@ export const setupRecording = (config?: PollyConfig) => {
     },
     flushRequestsOnStop: true,
     matchRequestsBy: {
-      url: {
-        protocol: true,
-        username: true,
-        password: true,
-        hostname: true,
-        port: true,
-        pathname: true,
-        query: true,
-        hash: false,
-      },
+      url: normalizeRequestUrl,
       body: true,
       order: false,
       method: true,
