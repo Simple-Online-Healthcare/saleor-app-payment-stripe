@@ -11,18 +11,12 @@ export const paymentAppConfigEntryInternalSchema = z.object({
 });
 
 export const paymentAppConfigEntryEncryptedSchema = z.object({
-  secretKey: z
-    .string({ required_error: "Secret Key is required" })
-    .min(1, { message: "Secret Key is required" }),
+  secretKey: z.string().min(1, { message: "Secret Key is required" }),
 });
 
 export const paymentAppConfigEntryPublicSchema = z.object({
-  publishableKey: z
-    .string({ required_error: "Publishable Key is required" })
-    .min(1, { message: "Publishable Key is required" }),
-  configurationName: z
-    .string({ required_error: "Configuration name is required" })
-    .min(1, { message: "Configuration name is required" }),
+  publishableKey: z.string().min(1, { message: "Publishable Key is required" }),
+  configurationName: z.string().min(1, { message: "Configuration name is required" }),
 });
 
 export const paymentAppConfigEntrySchema = DANGEROUS_paymentAppConfigHiddenSchema.merge(
@@ -73,7 +67,8 @@ export const paymentAppFormConfigEntrySchema = z
 /** Schema used in front-end forms
  * Replaces obfuscated values with null */
 export const paymentAppEncryptedFormSchema = paymentAppConfigEntryEncryptedSchema.transform(
-  (values) => deobfuscateValues(values),
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return -- zod v4 transform typing
+  (values: PaymentAppEncryptedConfig) => deobfuscateValues(values),
 );
 
 // Schema used for front-end forms

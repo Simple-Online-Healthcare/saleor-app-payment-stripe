@@ -1,6 +1,5 @@
 import { useAppBridge, withAuthorization } from "@saleor/app-sdk/app-bridge";
 import { useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Button, Text } from "@saleor/macaw-ui/next";
 import { type NextPage } from "next";
 import { FormProvider, useForm } from "react-hook-form";
@@ -12,6 +11,7 @@ import {
   paymentAppConfigEntrySchema,
 } from "../modules/payment-app-configuration/config-entry";
 import { FetchError, useFetch, usePost } from "../lib/use-fetch";
+import { zodResolver } from "@/lib/zod-resolver";
 import { AppLayout } from "@/modules/ui/templates/AppLayout";
 import { FormInput } from "@/modules/ui/atoms/macaw-ui/FormInput";
 
