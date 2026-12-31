@@ -66,13 +66,14 @@ jobs:
 
       - name: Download coverage report from canary
         if: ${{ github.event_name != 'push' && github.actor != 'dependabot[bot]' }}
-        uses: dawidd6/action-download-artifact@v2
+        uses: dawidd6/action-download-artifact@v6
         with:
           workflow_conclusion: success
           branch: canary
           event: push
           name: coverage-artifacts
           path: coverage-main/
+          allow_forks: false
 
       - name: Coverage report
         if: ${{ github.event_name != 'push' && github.actor != 'dependabot[bot]' }}
