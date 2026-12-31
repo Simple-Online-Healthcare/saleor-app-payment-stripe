@@ -105,8 +105,13 @@ jobs:
           git commit -m "Deploy ${{ env.ECR_REPOSITORY }}:${{ github.run_number }} [${{ github.ref_name }}]"
 
           for i in {1..10}; do
-            git pull --rebase origin ${{ env.DEST_BRANCH }} && \
-            git push origin ${{ env.DEST_BRANCH }} && break
+            if git pull --rebase origin ${{ env.DEST_BRANCH }} && \
+               git push origin ${{ env.DEST_BRANCH }}; then
+              exit 0
+            fi
             echo "Push attempt $i failed, retrying in 3s..."
             sleep 3
           done
+
+          echo "::error::Manifest push failed after 10 attempts"
+          exit 1
