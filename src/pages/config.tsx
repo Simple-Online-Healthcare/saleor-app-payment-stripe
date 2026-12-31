@@ -7,7 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import { checkTokenPermissions } from "../modules/jwt/check-token-offline";
 import {
-  type PaymentAppFormConfigEntry,
+  type PaymentAppCombinedFormInput,
   paymentAppCombinedFormSchema,
   paymentAppConfigEntrySchema,
 } from "../modules/payment-app-configuration/config-entry";
@@ -25,7 +25,7 @@ const ConfigPage: NextPage = () => {
 
   const [isLoading, setIsLoading] = useState(true);
 
-  const formMethods = useForm<PaymentAppFormConfigEntry>({
+  const formMethods = useForm<PaymentAppCombinedFormInput>({
     resolver: zodResolver(paymentAppCombinedFormSchema),
     defaultValues: {
       secretKey: "",
